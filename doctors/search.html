@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>جستجو پزشک</title>
+<style>
+body { margin:0; padding:0; font-family:"Vazir",sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; direction:rtl; background:#fff; }
+.div { background:#2c3e50; color:white; padding:30px; border-radius:20px; width:500px; text-align:center; }
+input[type=text] { padding:10px; border:none; border-radius:8px; width:60%; }
+button { padding:10px 20px; border:none; border-radius:10px; background:white; color:#2c3e50; font-weight:bold; cursor:pointer; }
+button:hover { background:#95e5a1; }
+</style>
+</head>
+<body>
+<div class="div">
+<h1>جستجو پزشک</h1>
+<input type="text" id="searchInput" placeholder="نام پزشک">
+<button id="searchBtn">جستجو</button>
+<div id="result" style="margin-top:20px;"></div>
+</div>
+
+<script>
+document.getElementById("searchBtn").addEventListener("click", function(){
+  const keyword = document.getElementById("searchInput").value.trim();
+  const doctors = JSON.parse(localStorage.getItem("doctors")) || [];
+  const resultDiv = document.getElementById("result");
+  resultDiv.innerHTML = "";
+
+  const found = doctors.filter(d => d.name.includes(keyword));
+  if(found.length === 0){
+    resultDiv.innerHTML = "<p>پزشکی با این نام یافت نشد</p>";
+    return;
+  }
+
+  found.forEach(doc => {
+    const div = document.createElement("div");
+    div.style.marginBottom = "15px";
+    div.innerHTML = `
+      <h2>${doc.name} (${doc.specialty})</h2>
+      <img src="${doc.image}" width="150" style="border-radius:10px;">
+      <p>شماره تماس: ${doc.phone}</p>`
+    ;
+    resultDiv.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>

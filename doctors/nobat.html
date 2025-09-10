@@ -1,0 +1,167 @@
+<!doctype html>
+<html>
+
+<head>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      font-family: "Vazir", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      direction: rtl;
+    }
+
+    .div {
+      background: #2c3e50;
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    td {
+      padding: 10px;
+      color: white;
+      font-size: 16px;
+      text-align: right;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      box-shadow: 0 0 5px #95e5a1;
+    }
+
+    button {
+      background-color: #ffffff;
+      color: #2c3e50;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 15px;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #95e5a1;
+    }
+  </style>
+  <title>ذخیره نوبت</title>
+</head>
+
+<body>
+  <form align="center" id="nobatForm">
+    <div class="div">
+      <table width="200" border="0" align="center">
+        <tbody>
+          <tr>
+            <td>نام و نام خانوادگی</td>
+            <td><input type="text" id="fullname" required></td>
+          </tr>
+          <tr>
+            <td>شماره موبایل</td>
+            <td><input type="number" id="mobile" required></td>
+          </tr>
+          <tr>
+            <td>کد ملی</td>
+            <td><input type="password" id="meli" required></td>
+          </tr>
+          
+          <tr>
+            <td>وقت مورد نظر</td>
+            <td>
+              <select id="timeSelect" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+                <option value="21">21</option>
+                <option value="22">22</option>
+                <option value="23">23</option>
+                <option value="24">24</option>
+                <option value="25">25</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <option value="31">31</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="submit">ذخیره</button>
+    </div>
+  </form>
+
+  <script>
+
+
+const urlParams = new URLSearchParams(window.location.search);
+const doctorName = urlParams.get('doctor');    
+
+document.getElementById("nobatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const patientName = document.getElementById("fullname").value;
+    const timeVal = document.getElementById("timeSelect").value;
+
+    let reservedTimes = JSON.parse(localStorage.getItem("reservedTimes")) || [];
+    let reservedNames = JSON.parse(localStorage.getItem("reservedNames")) || [];
+    let reservedDoctors = JSON.parse(localStorage.getItem("reservedDoctors")) || [];
+
+    reservedTimes.push(timeVal);
+    reservedNames.push(patientName);
+    reservedDoctors.push(doctorName);
+
+    localStorage.setItem("reservedTimes", JSON.stringify(reservedTimes));
+    localStorage.setItem("reservedNames", JSON.stringify(reservedNames));
+    localStorage.setItem("reservedDoctors", JSON.stringify(reservedDoctors));
+
+    alert("نوبت با موفقیت ثبت شد!");
+});
+
+
+
+  </script>
+</body>
+</html>

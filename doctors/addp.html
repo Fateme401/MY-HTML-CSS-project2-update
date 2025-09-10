@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ثبت پزشک</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      font-family: "Vazir", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      direction: rtl;
+    }
+    .div {
+      background: #2c3e50;
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      text-align: center;
+    }
+    table { width: 100%; }
+    td { padding: 10px; color: white; font-size: 16px; text-align: right; }
+    input, select { width: 100%; padding: 8px; border: none; border-radius: 8px; font-size: 15px; }
+    input:focus, select:focus { outline: none; box-shadow: 0 0 5px #95e5a1; }
+    button {
+      background-color: #ffffff;
+      color: #2c3e50;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 15px;
+    }
+    button:hover { background-color: #95e5a1; }
+  </style>
+</head>
+<body>
+  <form id="doctorForm" align="center">
+    <div class="div">
+      <table>
+        <tr>
+          <td>نام و نام خانوادگی</td>
+          <td><input type="text" placeholder="نام و نام خانوادگی" id="doctorName"></td>
+        </tr>
+        <tr>
+          <td>شماره موبایل</td>
+          <td><input type="number" placeholder="شماره موبایل" id="doctorPhone"></td>
+        </tr>
+        <tr>
+          <td>کد ملی</td>
+          <td><input type="password" placeholder="کد ملی" id="doctorNationalId"></td>
+        </tr>
+        <tr>
+          <td>تخصص</td>
+          <td><input type="text" placeholder="تخصص" id="doctorSpecialty"></td>
+        </tr>
+		  <tr>
+          <td>ادرس مطب</td>
+          <td><input type="text" placeholder="ادرس" id="doctorAddress"></td>
+        </tr>
+        <tr>
+          <td>عکس پزشک</td>
+          <td><input type="file" id="doctorImage"></td>
+        </tr>
+      </table>
+      <button type="button" id="saveDoctor">ذخیره</button>
+    </div>
+  </form>
+
+<script>
+document.getElementById("saveDoctor").addEventListener("click", function(){
+  const name = document.getElementById("doctorName").value.trim();
+  const phone = document.getElementById("doctorPhone").value.trim();
+  const specialty = document.getElementById("doctorSpecialty").value.trim();
+	const address = document.getElementById("doctorAddress").value.trim();
+  const fileInput = document.getElementById("doctorImage");
+
+ if (!name || !phone || !specialty || fileInput.files.length === 0) {
+    alert("لطفاً همه فیلدها را پر کنید");
+    return;
+}
+
+  const reader = new FileReader();
+  reader.onload = function(){
+    const image = reader.result;
+    let doctors = JSON.parse(localStorage.getItem("doctors")) || [];
+   doctors.push({name, phone, specialty, address, image});
+    localStorage.setItem("doctors", JSON.stringify(doctors));
+    alert("پزشک جدید اضافه شد ✅");
+    window.location.href = "untitled-3.html";
+  }
+  reader.readAsDataURL(fileInput.files[0]);
+});
+</script>
+</body>
+</html>

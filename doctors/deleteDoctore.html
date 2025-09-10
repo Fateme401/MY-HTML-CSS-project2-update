@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>حذف پزشک</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    font-family: "Vazir", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    direction: rtl;
+}
+.div {
+    background: #2c3e50;
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    text-align: center;
+}
+table { width: 100%; }
+td { padding: 10px; color: white; font-size: 16px; text-align: right; }
+input { width: 100%; padding: 8px; border: none; border-radius: 8px; font-size: 15px; }
+input:focus { outline: none; box-shadow: 0 0 5px #95e5a1; }
+button {
+    background-color: #ffffff;
+    color: #2c3e50;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+button:hover { background-color: #95e5a1; }
+#message { margin-top: 15px; color: yellow; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<form id="doctorForm">
+<div class="div">
+<table>
+<tr>
+<td>نام و نام خانوادگی</td>
+<td><input type="text" id="doctorName" placeholder="نام و نام خانوادگی"></td>
+</tr>
+</table>
+<button type="button" id="deleteDoctorBtn">حذف</button>
+<p id="message"></p>
+</div>
+</form>
+
+<script>
+document.getElementById("deleteDoctorBtn").addEventListener("click", function(){
+    const nameInput = document.getElementById("doctorName").value.trim();
+    const message = document.getElementById("message");
+
+    if(!nameInput){
+        alert("لطفا نام دکتر را وارد کنید!");
+        return;
+    }
+
+    let doctors = JSON.parse(localStorage.getItem("doctors")) || [];
+
+  
+    const index = doctors.findIndex(d => d.name.trim().toLowerCase() === nameInput.toLowerCase());
+
+    if(index !== -1){
+        doctors.splice(index, 1);
+        localStorage.setItem("doctors", JSON.stringify(doctors));
+
+        localStorage.setItem("updateDoctorCount", Date.now());
+
+        message.style.color = "lightgreen";
+        message.innerText = "دکتر با موفقیت حذف شد!";
+        document.getElementById("doctorForm").reset();
+    } else {
+        message.style.color = "yellow";
+        message.innerText = "دکتر یافت نشد!";
+    }
+});
+</script>
+
+</body>
+</html>
